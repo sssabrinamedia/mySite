@@ -1,0 +1,2292 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>跨界溝通橋樑｜行銷企劃 × 資安與 AI 應用</title>
+    <style>
+        /* =========================================
+           1. 設計系統與 CSS 變數 (純白底 × 莫蘭迪色系點綴)
+           ========================================= */
+        :root {
+            --bg-primary: #FFFFFF;
+            --bg-secondary: #FFFFFF;
+            --bg-accent: #F4F6F8;
+            --text-primary: #343A40;
+            --text-secondary: #5E666E;
+            --text-muted: #8C949C;
+            --brand-color: #6C8496;       /* 冷調莫蘭迪藍灰 */
+            --brand-hover: #556C7D;       /* 深冷藍灰 */
+            --brand-light: rgba(108, 132, 150, 0.14);
+            --sage-color: #7B9290;        /* 冷調霧灰青綠 */
+            --sage-light: rgba(123, 146, 144, 0.16);
+            --rose-color: #8F8A9E;        /* 莫蘭迪冷薰衣草灰紫 */
+            --rose-light: rgba(143, 138, 158, 0.15);
+            --border-color: #DFE4E8;
+            --shadow-sm: 0 2px 8px rgba(52, 58, 64, 0.04);
+            --shadow-md: 0 6px 16px -2px rgba(52, 58, 64, 0.06), 0 2px 6px -1px rgba(52, 58, 64, 0.03);
+            --shadow-lg: 0 12px 24px -4px rgba(52, 58, 64, 0.09), 0 4px 10px -2px rgba(52, 58, 64, 0.04);
+            --radius-sm: 10px;
+            --radius-md: 16px;
+            --radius-lg: 22px;
+            --nav-height: 68px;
+            --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        [data-theme="dark"] {
+            --bg-primary: #1B2026;
+            --bg-secondary: #242A32;
+            --bg-accent: #14181D;
+            --text-primary: #E8ECF0;
+            --text-secondary: #BCC4CC;
+            --text-muted: #8C949C;
+            --brand-color: #92AAB9;
+            --brand-hover: #ADC2CE;
+            --brand-light: rgba(146, 170, 185, 0.18);
+            --sage-color: #99B0AE;
+            --sage-light: rgba(153, 176, 174, 0.2);
+            --rose-color: #B2ADC2;
+            --rose-light: rgba(178, 173, 194, 0.2);
+            --border-color: #363E47;
+            --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.3);
+            --shadow-md: 0 6px 14px rgba(0, 0, 0, 0.38);
+            --shadow-lg: 0 12px 24px rgba(0, 0, 0, 0.46);
+        }
+
+        /* =========================================
+           2. 基礎重設與排版 (Mobile-First)
+           ========================================= */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: calc(var(--nav-height) + 16px);
+            font-size: 16px;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.78;
+            transition: background-color 0.3s ease, color 0.3s ease;
+            overflow-x: hidden;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        button, input, select, textarea {
+            font-family: inherit;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            background: none;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 64px 0;
+        }
+
+        .section-header {
+            margin-bottom: 36px;
+        }
+
+        .section-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--brand-color);
+            margin-bottom: 10px;
+        }
+
+        .section-label::before {
+            content: "";
+            display: inline-block;
+            width: 18px;
+            height: 2px;
+            background-color: var(--brand-color);
+            border-radius: 2px;
+        }
+
+        .section-title {
+            font-size: 1.75rem;
+            font-weight: 800;
+            line-height: 1.3;
+            color: var(--text-primary);
+        }
+
+        .section-subtitle {
+            margin-top: 12px;
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+            max-width: 680px;
+        }
+
+        /* =========================================
+           3. 導覽列 (Header & Navigation)
+           ========================================= */
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            height: var(--nav-height);
+            background-color: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1.5px dashed var(--border-color);
+            transition: background-color 0.3s ease, border-color 0.3s ease;
+        }
+
+        [data-theme="dark"] .site-header {
+            background-color: rgba(27, 32, 38, 0.88);
+        }
+
+        .nav-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 100%;
+        }
+
+        .brand-logo {
+            font-weight: 800;
+            font-size: 1.15rem;
+            letter-spacing: -0.02em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .brand-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: var(--brand-color);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .icon-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius-sm);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-primary);
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+        }
+
+        .icon-btn:hover {
+            border-color: var(--brand-color);
+            color: var(--brand-color);
+        }
+
+        .icon-btn.is-playing {
+            border-color: var(--brand-color);
+            color: var(--brand-color);
+            background-color: var(--brand-light);
+        }
+
+        .nav-menu {
+            position: fixed;
+            top: var(--nav-height);
+            left: 0;
+            width: 100%;
+            background-color: var(--bg-secondary);
+            border-bottom: 1px solid var(--border-color);
+            padding: 16px 20px 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-120%);
+            opacity: 0;
+            pointer-events: none;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+
+        .nav-menu.is-open {
+            transform: translateY(0);
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .nav-link {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            padding: 10px 12px;
+            border-radius: var(--radius-sm);
+            transition: var(--transition);
+        }
+
+        .nav-link:hover,
+        .nav-link.is-active {
+            color: var(--brand-color);
+            background-color: var(--brand-light);
+        }
+
+        /* =========================================
+           4. 主視覺區塊 (Hero Section)
+           ========================================= */
+        .hero {
+            padding: 56px 0 64px;
+            position: relative;
+        }
+
+        .hero-layout {
+            display: flex;
+            flex-direction: column-reverse;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .hero-text {
+            width: 100%;
+        }
+
+        .hero-image-wrap {
+            width: 280px;
+            height: 365px;
+            flex-shrink: 0;
+            border-radius: 32px;
+            padding: 8px;
+            background: linear-gradient(135deg, var(--brand-light) 0%, var(--rose-light) 50%, var(--sage-light) 100%);
+            border: 1.5px solid var(--border-color);
+            box-shadow: var(--shadow-md);
+        }
+
+        .hero-avatar {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 20%;
+            border-radius: 24px;
+            display: block;
+            background-color: var(--bg-accent);
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 15px;
+            border-radius: 999px;
+            background-color: var(--sage-light);
+            color: var(--sage-color);
+            border: 1px solid rgba(123, 146, 144, 0.28);
+            font-size: 0.875rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .hero-title {
+            font-size: 2rem;
+            font-weight: 800;
+            line-height: 1.32;
+            letter-spacing: -0.015em;
+            margin-bottom: 20px;
+        }
+
+        .hero-title span {
+            color: var(--brand-color);
+            background-image: linear-gradient(transparent 68%, var(--brand-light) 68%);
+            padding: 0 4px;
+            border-radius: 4px;
+        }
+
+        .hero-desc {
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+            max-width: 720px;
+            margin-bottom: 32px;
+        }
+
+        .hero-cta-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 14px 24px;
+            border-radius: var(--radius-sm);
+            font-size: 0.95rem;
+            font-weight: 700;
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .btn-primary {
+            background-color: var(--brand-color);
+            color: #FFFFFF;
+            box-shadow: 0 4px 12px rgba(108, 132, 150, 0.26);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--brand-hover);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: var(--bg-secondary);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--brand-color);
+            color: var(--brand-color);
+        }
+
+        .highlights-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+            margin-top: 44px;
+        }
+
+        .highlight-card {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 20px;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+        }
+
+        .highlight-icon {
+            width: 42px;
+            height: 42px;
+            flex-shrink: 0;
+            border-radius: var(--radius-sm);
+            background-color: var(--brand-light);
+            color: var(--brand-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .highlight-title {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .highlight-text {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        /* =========================================
+           5. 職責與專案貢獻 (Experience Section)
+           ========================================= */
+        .section-alt {
+            background-color: var(--bg-accent);
+            border-top: 1.5px dashed var(--border-color);
+            border-bottom: 1.5px dashed var(--border-color);
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        .feature-card {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 28px 24px;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--brand-color);
+        }
+
+        .card-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background-color: var(--brand-light);
+            color: var(--brand-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .card-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--text-primary);
+        }
+
+        .card-body {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            line-height: 1.75;
+        }
+
+        .card-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 20px;
+        }
+
+        .tag {
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 999px;
+            background-color: var(--bg-accent);
+            color: var(--text-secondary);
+            border: 1px solid var(--border-color);
+        }
+
+        /* =========================================
+           6. 專業技能與進修歷程 (Skills Section)
+           ========================================= */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 24px;
+        }
+
+        .skill-group-card {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 28px 24px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .skill-group-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .skill-group-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .status-badge {
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background-color: var(--brand-light);
+            color: var(--brand-color);
+        }
+
+        .skill-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .skill-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 14px;
+            border-radius: var(--radius-sm);
+            background-color: var(--bg-accent);
+            font-weight: 600;
+            font-size: 0.98rem;
+            color: var(--text-primary);
+            transition: var(--transition);
+        }
+
+        .skill-item svg {
+            color: var(--brand-color);
+            flex-shrink: 0;
+        }
+
+        /* =========================================
+           6.5 作品集區塊 (Portfolio Section)
+           ========================================= */
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 28px;
+        }
+
+        .filter-btn {
+            padding: 8px 18px;
+            border-radius: 999px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+        }
+
+        .filter-btn:hover {
+            border-color: var(--brand-color);
+            color: var(--brand-color);
+        }
+
+        .filter-btn.is-active {
+            background-color: var(--brand-color);
+            color: #FFFFFF;
+            border-color: var(--brand-color);
+            box-shadow: 0 4px 10px rgba(108, 132, 150, 0.25);
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 24px;
+        }
+
+        .portfolio-card {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .portfolio-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--brand-color);
+        }
+
+        .portfolio-card.is-hidden {
+            display: none;
+        }
+
+        .portfolio-thumb {
+            height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background: linear-gradient(135deg, var(--brand-light) 0%, var(--rose-light) 50%, var(--sage-light) 100%);
+            border-bottom: 1.5px dashed var(--border-color);
+            color: var(--brand-color);
+        }
+
+        .portfolio-category-badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background-color: rgba(255, 255, 255, 0.88);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+
+        [data-theme="dark"] .portfolio-category-badge {
+            background-color: rgba(36, 42, 50, 0.9);
+        }
+
+        .portfolio-content {
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .portfolio-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .portfolio-desc {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            line-height: 1.65;
+            margin-bottom: 16px;
+            flex-grow: 1;
+        }
+
+        .portfolio-more-btn {
+            margin-top: 14px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--brand-color);
+            transition: var(--transition);
+        }
+
+        .portfolio-card:hover .portfolio-more-btn {
+            gap: 10px;
+            color: var(--brand-hover);
+        }
+
+        /* =========================================
+           6.6 作品詳細論述彈窗 (Modal)
+           ========================================= */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 300;
+            background-color: rgba(52, 58, 64, 0.45);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease;
+        }
+
+        .modal-overlay.is-open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-dialog {
+            width: 100%;
+            max-width: 640px;
+            max-height: 85vh;
+            overflow-y: auto;
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            padding: 28px 24px;
+            position: relative;
+            transform: translateY(18px) scale(0.98);
+            transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .modal-overlay.is-open .modal-dialog {
+            transform: translateY(0) scale(1);
+        }
+
+        .modal-close {
+            position: sticky;
+            top: 0;
+            float: right;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background-color: var(--bg-accent);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .modal-close:hover {
+            border-color: var(--brand-color);
+            color: var(--brand-color);
+        }
+
+        .modal-category {
+            display: inline-block;
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 999px;
+            background-color: var(--brand-light);
+            color: var(--brand-color);
+            margin-bottom: 12px;
+        }
+
+        .modal-title {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            line-height: 1.35;
+            margin-bottom: 18px;
+            padding-right: 40px;
+        }
+
+        .modal-section {
+            margin-bottom: 18px;
+        }
+
+        .modal-section-title {
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: var(--sage-color);
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .modal-section-title::before {
+            content: "";
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background-color: var(--sage-color);
+        }
+
+        .modal-text {
+            font-size: 0.96rem;
+            color: var(--text-secondary);
+            line-height: 1.75;
+        }
+
+        .modal-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 20px;
+            padding-top: 16px;
+            border-top: 1px dashed var(--border-color);
+        }
+
+        /* =========================================
+           6.7 證照與進修認證 (Certifications)
+           ========================================= */
+        .certs-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        .cert-card {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            transition: var(--transition);
+        }
+
+        .cert-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--brand-color);
+        }
+
+        .cert-icon {
+            width: 48px;
+            height: 48px;
+            flex-shrink: 0;
+            border-radius: 12px;
+            background-color: var(--brand-light);
+            color: var(--brand-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .cert-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .cert-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 6px;
+        }
+
+        .cert-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            line-height: 1.35;
+        }
+
+        .cert-badge {
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        .cert-badge.is-earned {
+            background-color: var(--sage-light);
+            color: var(--sage-color);
+        }
+
+        [data-theme="dark"] .cert-badge.is-earned {
+            background-color: rgba(153, 176, 174, 0.22);
+            color: #B6C9C7;
+        }
+
+        .cert-badge.is-progress {
+            background-color: var(--brand-light);
+            color: var(--brand-color);
+        }
+
+        .cert-issuer {
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+
+        .cert-desc {
+            font-size: 0.92rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* =========================================
+           7. 職涯期許與交流 (Vision & Contact)
+           ========================================= */
+        .vision-box {
+            background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--brand-light) 52%, var(--rose-light) 100%);
+            border: 1.5px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 36px 24px;
+            box-shadow: var(--shadow-md);
+            text-align: center;
+        }
+
+        .vision-quote {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            margin-bottom: 18px;
+            line-height: 1.4;
+        }
+
+        .vision-quote span {
+            color: var(--brand-color);
+        }
+
+        .vision-text {
+            font-size: 1.02rem;
+            color: var(--text-secondary);
+            max-width: 720px;
+            margin: 0 auto 28px;
+        }
+
+        /* 聯絡交流表單 */
+        .contact-form-card {
+            max-width: 680px;
+            margin: 0 auto 32px;
+            padding: 28px 24px;
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
+            text-align: left;
+        }
+
+        .contact-form-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 6px;
+        }
+
+        .contact-form-desc {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .form-label {
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-accent);
+            color: var(--text-primary);
+            font-size: 0.95rem;
+            transition: var(--transition);
+            outline: none;
+        }
+
+        .form-control:focus {
+            border-color: var(--brand-color);
+            box-shadow: 0 0 0 3px var(--brand-light);
+        }
+
+        textarea.form-control {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        .contact-actions {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+            max-width: 420px;
+            margin: 0 auto;
+        }
+
+        .contact-actions .btn {
+            width: 100%;
+        }
+
+        .social-links-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+            max-width: 680px;
+            margin: 0 auto 28px;
+        }
+
+        .social-card {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 16px;
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            color: var(--text-primary);
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            text-align: left;
+        }
+
+        .social-card:hover {
+            border-color: var(--brand-color);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+            color: var(--brand-color);
+        }
+
+        .social-card-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: var(--radius-sm);
+            background-color: var(--brand-light);
+            color: var(--brand-color);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .social-card-info {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+
+        .social-card-name {
+            font-size: 0.95rem;
+            font-weight: 700;
+            line-height: 1.25;
+        }
+
+        .social-card-handle {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .footer-socials {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            margin-bottom: 16px;
+        }
+
+        .footer-social-link {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            background-color: var(--bg-accent);
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+        }
+
+        .footer-social-link:hover {
+            color: var(--brand-color);
+            border-color: var(--brand-color);
+            transform: translateY(-2px);
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background-color: #3D4043;
+            color: #F7F8F7;
+            padding: 12px 24px;
+            border-radius: 999px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            box-shadow: var(--shadow-lg);
+            opacity: 0;
+            pointer-events: none;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+            z-index: 200;
+            white-space: nowrap;
+        }
+
+        .toast.is-visible {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        /* =========================================
+           8. 頁尾 (Footer)
+           ========================================= */
+        .site-footer {
+            padding: 32px 0;
+            text-align: center;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border-color);
+            background-color: var(--bg-secondary);
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* =========================================
+           9. 平板與電腦版響應式斷點 (Media Queries)
+           ========================================= */
+        @media (min-width: 768px) {
+            section {
+                padding: 88px 0;
+            }
+
+            .section-title {
+                font-size: 2.2rem;
+            }
+
+            .menu-toggle {
+                display: none;
+            }
+
+            .nav-menu {
+                position: static;
+                width: auto;
+                background: none;
+                border: none;
+                padding: 0;
+                flex-direction: row;
+                align-items: center;
+                gap: 8px;
+                box-shadow: none;
+                transform: none;
+                opacity: 1;
+                pointer-events: auto;
+            }
+
+            .hero {
+                padding: 84px 0 88px;
+            }
+
+            .hero-layout {
+                display: grid;
+                grid-template-columns: 2fr 1fr;
+                align-items: center;
+                gap: 48px;
+            }
+
+            .hero-image-wrap {
+                width: 100%;
+                max-width: 340px;
+                height: 440px;
+                justify-self: end;
+            }
+
+            .hero-title {
+                font-size: 2.85rem;
+            }
+
+            .hero-desc {
+                font-size: 1.15rem;
+            }
+
+            .hero-cta-group {
+                flex-direction: row;
+            }
+
+            .highlights-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 20px;
+            }
+
+            .cards-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 28px;
+            }
+
+            .skills-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 28px;
+            }
+
+            .portfolio-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 24px;
+            }
+
+            .certs-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 24px;
+            }
+
+            .vision-box {
+                padding: 56px 48px;
+            }
+
+            .vision-quote {
+                font-size: 1.6rem;
+            }
+
+            .form-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .contact-actions {
+                flex-direction: row;
+                max-width: 520px;
+            }
+
+            .social-links-grid {
+                grid-template-columns: repeat(5, 1fr);
+                gap: 12px;
+                max-width: 960px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 背景音樂音訊元素 -->
+    <audio id="bgMusic" loop preload="none">
+        <source src="https://img.ai365.fans/artworks/d590b021-72ef-434f-aaf7-c94dc9653035/v514bykonpb.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- 導覽列 -->
+    <header class="site-header">
+        <div class="container nav-container">
+            <a href="#top" class="brand-logo" aria-label="回到頂部">
+                <span class="brand-dot"></span>
+                <span>Portfolio</span>
+            </a>
+
+            <nav class="nav-menu" id="navMenu" aria-label="主要導覽">
+                <a href="#about" class="nav-link">關於我</a>
+                <a href="#experience" class="nav-link">職責與專案貢獻</a>
+                <a href="#skills" class="nav-link">專業技能與進修</a>
+                <a href="#portfolio" class="nav-link">作品集</a>
+                <a href="#certifications" class="nav-link">證照與認證</a>
+                <a href="#contact" class="nav-link">交流合作</a>
+            </nav>
+
+            <div class="nav-actions">
+                <button type="button" class="icon-btn" id="musicToggle" aria-label="開啟背景音樂" aria-pressed="false" title="播放/暫停背景音樂">
+                    <svg id="musicIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                        <line x1="23" y1="9" x2="17" y2="15"></line>
+                        <line x1="17" y1="9" x2="23" y2="15"></line>
+                    </svg>
+                </button>
+                <button type="button" class="icon-btn" id="themeToggle" aria-label="切換深淺色主題" title="切換主題">
+                    <svg id="themeIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
+                <button type="button" class="icon-btn menu-toggle" id="menuToggle" aria-label="開啟選單" aria-expanded="false" aria-controls="navMenu">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="top">
+        <!-- 主視覺與自我介紹 -->
+        <section id="about" class="hero">
+            <div class="container">
+                <div class="hero-layout">
+                    <div class="hero-text">
+                        <div class="hero-badge">行銷企劃實戰 × 資安與 AI 應用</div>
+                        <h1 class="hero-title">
+                            能聽懂技術語言、<br>
+                            也能精準對接商業需求的<span>跨界溝通橋樑</span>
+                        </h1>
+                        <p class="hero-desc">
+                            大家好！我過去有超過三年在國際品牌飯店擔任行銷企劃的實戰經驗，主要負責大型整合行銷專案與雙語數位平台內容維護。目前，我正透過有系統的進修，跨足資安與 AI 應用領域，期許自己成為能聽懂技術語言、也能精準對接商業需求的跨界溝通橋樑。
+                        </p>
+
+                        <div class="hero-cta-group">
+                            <a href="#experience" class="btn btn-primary">
+                                查看職責與專案貢獻
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                                    <polyline points="12 5 19 12 12 19"></polyline>
+                                </svg>
+                            </a>
+                            <a href="#contact" class="btn btn-secondary">歡迎交流與聯繫</a>
+                        </div>
+                    </div>
+
+                    <div class="hero-image-wrap">
+                        <img
+                            src="https://i.pinimg.com/736x/94/65/4d/94654d4e99d41aa0d720879407e79cb9.jpg"
+                            alt="個人形象照"
+                            class="hero-avatar"
+                            onerror="this.onerror=null; this.src='https://placehold.co/400x400/DFE4E8/5E666E?text=Portrait';"
+                        >
+                    </div>
+                </div>
+
+                <!-- 三大核心亮點摘要 -->
+                <div class="highlights-grid reveal">
+                    <div class="highlight-card">
+                        <div class="highlight-icon">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="highlight-title">3+ 年國際品牌行銷實戰</div>
+                            <p class="highlight-text">整合行銷檔期規劃、跨部門協調與落地執行。</p>
+                        </div>
+                    </div>
+
+                    <div class="highlight-card">
+                        <div class="highlight-icon">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <line x1="2" y1="12" x2="22" y2="12"></line>
+                                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="highlight-title">中英雙語數位溝通</div>
+                            <p class="highlight-text">維護官方英文內容與多平台架構一致性。</p>
+                        </div>
+                    </div>
+
+                    <div class="highlight-card">
+                        <div class="highlight-icon">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="highlight-title">跨足資安與 AI 應用</div>
+                            <p class="highlight-text">有系統地進修網路基礎與 AI 生產力工具。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 職責與專案貢獻 -->
+        <section id="experience" class="section-alt">
+            <div class="container">
+                <div class="section-header reveal">
+                    <div class="section-label">Experience & Contributions</div>
+                    <h2 class="section-title">【職責與專案貢獻】</h2>
+                    <p class="section-subtitle">
+                        在過去的職場經歷中，我最擅長的是「把複雜的需求，梳理成可執行的專案」：
+                    </p>
+                </div>
+
+                <div class="cards-grid">
+                    <article class="feature-card reveal">
+                        <div class="card-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                                <polyline points="2 17 12 22 22 17"></polyline>
+                                <polyline points="2 12 12 17 22 12"></polyline>
+                            </svg>
+                        </div>
+                        <h3 class="card-title">大型專案推進與跨部門協調</h3>
+                        <p class="card-body">
+                            曾主導與協作多項大型檔期（如週年慶、跨界聯名與旅展等），從企劃發想到落地執行，確保內部團隊與外部廠商在同一個節奏上。
+                        </p>
+                        <div class="card-tags">
+                            <span class="tag">週年慶</span>
+                            <span class="tag">跨界聯名</span>
+                            <span class="tag">旅展</span>
+                            <span class="tag">落地執行</span>
+                        </div>
+                    </article>
+
+                    <article class="feature-card reveal">
+                        <div class="card-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="card-title">雙語數位平台維護</h3>
+                        <p class="card-body">
+                            負責管理與維護官方英文數位內容，重視細節與多平台架構的一致性，並具備國際品牌溝通的敏銳度。
+                        </p>
+                        <div class="card-tags">
+                            <span class="tag">英文數位內容</span>
+                            <span class="tag">架構一致性</span>
+                            <span class="tag">國際品牌溝通</span>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 專業技能與進修歷程 -->
+        <section id="skills">
+            <div class="container">
+                <div class="section-header reveal">
+                    <div class="section-label">Skills & Learning</div>
+                    <h2 class="section-title">【專業技能與進修歷程】</h2>
+                    <p class="section-subtitle">
+                        我不喜歡只談空泛的概念，而是選擇穩紮穩打地累積技術底層邏輯。目前正在逐步建立以下技能：
+                    </p>
+                </div>
+
+                <div class="skills-grid">
+                    <div class="skill-group-card reveal">
+                        <div class="skill-group-header">
+                            <h3 class="skill-group-title">核心軟實力</h3>
+                            <span class="status-badge">實戰累積</span>
+                        </div>
+                        <ul class="skill-list">
+                            <li class="skill-item">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                                結構化邏輯思考
+                            </li>
+                            <li class="skill-item">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                                獨立專案推進
+                            </li>
+                            <li class="skill-item">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                                跨部門協調
+                            </li>
+                            <li class="skill-item">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                                中英雙語溝通
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="skill-group-card reveal">
+                        <div class="skill-group-header">
+                            <h3 class="skill-group-title">技術與 AI 應用（進修中）</h3>
+                            <span class="status-badge">持續精進</span>
+                        </div>
+                        <ul class="skill-list">
+                            <li class="skill-item">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect>
+                                    <rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect>
+                                    <line x1="6" y1="6" x2="6.01" y2="6"></line>
+                                    <line x1="6" y1="18" x2="6.01" y2="18"></line>
+                                </svg>
+                                網路基礎概念
+                            </li>
+                            <li class="skill-item">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="3"></circle>
+                                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                                </svg>
+                                AI 基礎認識
+                            </li>
+                            <li class="skill-item">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                                </svg>
+                                AI 生產力工具應用
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 作品集與精選專案 -->
+        <section id="portfolio">
+            <div class="container">
+                <div class="section-header reveal">
+                    <div class="section-label">Portfolio & Case Studies</div>
+                    <h2 class="section-title">【精選作品集】</h2>
+                    <p class="section-subtitle">
+                        彙整過往大型整合行銷專案、雙語數位平台內容維護，以及近期跨足 AI 應用與進修的實作整理。
+                    </p>
+                </div>
+
+                <!-- 分類篩選按鈕 (順序：AI 應用與進修、整合行銷、雙語數位平台、全部專案) -->
+                <div class="filter-bar reveal" role="tablist" aria-label="作品集分類篩選">
+                    <button type="button" class="filter-btn is-active" data-filter="ai" role="tab" aria-selected="true">AI 應用與進修</button>
+                    <button type="button" class="filter-btn" data-filter="marketing" role="tab" aria-selected="false">整合行銷</button>
+                    <button type="button" class="filter-btn" data-filter="bilingual" role="tab" aria-selected="false">雙語數位平台</button>
+                    <button type="button" class="filter-btn" data-filter="all" role="tab" aria-selected="false">全部專案</button>
+                </div>
+
+                <!-- 作品卡片網格 -->
+                <div class="portfolio-grid" id="portfolioGrid">
+                    <article class="portfolio-card reveal" data-category="ai" data-id="ai-workflow" tabindex="0" role="button" aria-label="查看 AI 生產力工具工作流實踐">
+                        <div class="portfolio-thumb">
+                            <span class="portfolio-category-badge">AI 應用與進修</span>
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                            </svg>
+                        </div>
+                        <div class="portfolio-content">
+                            <h3 class="portfolio-title">AI 生產力工具工作流實踐</h3>
+                            <p class="portfolio-desc">
+                                將 AI 工具導入日常企劃發想、雙語內容潤飾與會議紀錄整理，建立可重複執行的標準作業流程。
+                            </p>
+                            <div class="card-tags">
+                                <span class="tag">AI 工具應用</span>
+                                <span class="tag">流程優化</span>
+                            </div>
+                            <span class="portfolio-more-btn">查看更多 →</span>
+                        </div>
+                    </article>
+
+                    <article class="portfolio-card reveal" data-category="ai" data-id="security-notes" tabindex="0" role="button" aria-label="查看網路基礎與資安概念學習筆記">
+                        <div class="portfolio-thumb">
+                            <span class="portfolio-category-badge">AI 應用與進修</span>
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                            </svg>
+                        </div>
+                        <div class="portfolio-content">
+                            <h3 class="portfolio-title">網路基礎與資安概念學習筆記</h3>
+                            <p class="portfolio-desc">
+                                系統化整理進修過程中的網路基礎架構、常見資安名詞與實務風險觀念，強化與技術團隊對話的能力。
+                            </p>
+                            <div class="card-tags">
+                                <span class="tag">網路基礎</span>
+                                <span class="tag">資安概念</span>
+                            </div>
+                            <span class="portfolio-more-btn">查看更多 →</span>
+                        </div>
+                    </article>
+
+                    <article class="portfolio-card reveal is-hidden" data-category="marketing" data-id="anniversary" tabindex="0" role="button" aria-label="查看國際品牌飯店週年慶檔期">
+                        <div class="portfolio-thumb">
+                            <span class="portfolio-category-badge">整合行銷</span>
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
+                                <path d="M2 17l10 5 10-5"></path>
+                                <path d="M2 12l10 5 10-5"></path>
+                            </svg>
+                        </div>
+                        <div class="portfolio-content">
+                            <h3 class="portfolio-title">國際品牌飯店週年慶檔期</h3>
+                            <p class="portfolio-desc">
+                                主導跨部門專案進度與時程控管，串聯餐飲、客房與外部公關廠商，從主題企劃發想至線上線下活動順利落地。
+                            </p>
+                            <div class="card-tags">
+                                <span class="tag">專案管理</span>
+                                <span class="tag">跨部門協調</span>
+                            </div>
+                            <span class="portfolio-more-btn">查看更多 →</span>
+                        </div>
+                    </article>
+
+                    <article class="portfolio-card reveal is-hidden" data-category="marketing" data-id="collaboration" tabindex="0" role="button" aria-label="查看跨界聯名與大型旅展協作">
+                        <div class="portfolio-thumb">
+                            <span class="portfolio-category-badge">整合行銷</span>
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="9" cy="7" r="4"></circle>
+                                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                            </svg>
+                        </div>
+                        <div class="portfolio-content">
+                            <h3 class="portfolio-title">跨界聯名與大型旅展協作</h3>
+                            <p class="portfolio-desc">
+                                負責合作夥伴溝通對接、宣傳素材審核與現場執行規劃，確保品牌視覺與訊息在多渠道中維持一致水準。
+                            </p>
+                            <div class="card-tags">
+                                <span class="tag">跨界聯名</span>
+                                <span class="tag">旅展執行</span>
+                            </div>
+                            <span class="portfolio-more-btn">查看更多 →</span>
+                        </div>
+                    </article>
+
+                    <article class="portfolio-card reveal is-hidden" data-category="bilingual" data-id="bilingual-web" tabindex="0" role="button" aria-label="查看官方英文網站與數位內容維護">
+                        <div class="portfolio-thumb">
+                            <span class="portfolio-category-badge">雙語數位平台</span>
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <line x1="2" y1="12" x2="22" y2="12"></line>
+                                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                            </svg>
+                        </div>
+                        <div class="portfolio-content">
+                            <h3 class="portfolio-title">官方英文網站與數位內容維護</h3>
+                            <p class="portfolio-desc">
+                                定期更新與校對官方英文版網站資訊、房型與餐飲文案，兼顧品牌語氣一致性與國際旅客的閱讀體驗。
+                            </p>
+                            <div class="card-tags">
+                                <span class="tag">英文文案</span>
+                                <span class="tag">架構一致性</span>
+                            </div>
+                            <span class="portfolio-more-btn">查看更多 →</span>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 證照與進修認證 -->
+        <section id="certifications" class="section-alt">
+            <div class="container">
+                <div class="section-header reveal">
+                    <div class="section-label">Certifications & Learning</div>
+                    <h2 class="section-title">【證照與進修認證】</h2>
+                    <p class="section-subtitle">
+                        結合行銷實戰、雙語能力與技術進修，持續透過系統化認證強化跨領域專業基礎（可依實際取得項目隨時更新）。
+                    </p>
+                </div>
+
+                <div class="certs-grid">
+                    <article class="cert-card reveal">
+                        <div class="cert-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="8" r="7"></circle>
+                                <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline>
+                            </svg>
+                        </div>
+                        <div class="cert-info">
+                            <div class="cert-header">
+                                <h3 class="cert-title">TOEIC 多益英語測驗</h3>
+                                <span class="cert-badge is-earned">已取得</span>
+                            </div>
+                            <div class="cert-issuer">ETS 美國教育測驗服務社</div>
+                            <p class="cert-desc">
+                                具備中英雙語溝通與官方英文數位內容撰寫、校對能力，能順暢對接國際品牌需求。
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="cert-card reveal">
+                        <div class="cert-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                                <polyline points="9 12 11 14 15 10"></polyline>
+                            </svg>
+                        </div>
+                        <div class="cert-info">
+                            <div class="cert-header">
+                                <h3 class="cert-title">網路基礎與資安入門認證</h3>
+                                <span class="cert-badge is-progress">進修中</span>
+                            </div>
+                            <div class="cert-issuer">資安與網路基礎系列課程</div>
+                            <p class="cert-desc">
+                                建立網路通訊協定、資訊安全基本原則與風險識別觀念，強化與技術團隊的跨界溝通力。
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="cert-card reveal">
+                        <div class="cert-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                            </svg>
+                        </div>
+                        <div class="cert-info">
+                            <div class="cert-header">
+                                <h3 class="cert-title">生成式 AI 應用與生產力實務</h3>
+                                <span class="cert-badge is-progress">進修中</span>
+                            </div>
+                            <div class="cert-issuer">AI 基礎與工具應用課程</div>
+                            <p class="cert-desc">
+                                系統化學習提示工程、AI 輔助企劃與日常工作流程自動化，提升專案執行效率。
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="cert-card reveal">
+                        <div class="cert-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                            </svg>
+                        </div>
+                        <div class="cert-info">
+                            <div class="cert-header">
+                                <h3 class="cert-title">數位行銷與專案管理認證</h3>
+                                <span class="cert-badge is-earned">實戰累積</span>
+                            </div>
+                            <div class="cert-issuer">國際品牌飯店行銷企劃實務</div>
+                            <p class="cert-desc">
+                                涵蓋大型整合行銷檔期規劃、跨部門時程控管與多平台數位內容一致性維護。
+                            </p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 職涯信念與交流邀請 -->
+        <section id="contact">
+            <div class="container">
+                <div class="vision-box reveal">
+                    <h2 class="vision-quote">
+                        在職場上，我一直相信<br>
+                        <span>「邏輯清晰、執行踏實」</span>是最讓人放心的特質。
+                    </h2>
+                    <p class="vision-text">
+                        不限於單一職稱，無論是需要技術與商業端對接的專案管理、AI 應用企劃，或是跨領域溝通角色，我都非常期待能發揮我的雙語優勢與行銷實戰力。
+                        <br><br>
+                        目前持續學習與探索中，非常歡迎技術、資安、AI 或行銷領域的前輩與夥伴加我交流、聊聊彼此的經驗！
+                    </p>
+
+                    <!-- 聯絡交流表單 -->
+                    <div class="contact-form-card">
+                        <h3 class="contact-form-title">直接留言交流</h3>
+                        <p class="contact-form-desc">歡迎留下您的訊息，無論是職涯機會、專案合作或跨界學習交流，我都會盡快回覆。</p>
+                        <form id="contactForm" novalidate>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="contactName" class="form-label">您的稱呼 *</label>
+                                    <input type="text" id="contactName" class="form-control" placeholder="例如：王小明" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="contactEmail" class="form-label">聯絡信箱 *</label>
+                                    <input type="email" id="contactEmail" class="form-control" placeholder="example@mail.com" required>
+                                </div>
+                            </div>
+                            <div class="form-group" style="margin-bottom: 16px;">
+                                <label for="contactTopic" class="form-label">交流主題</label>
+                                <select id="contactTopic" class="form-control">
+                                    <option value="職涯合作機會">職涯合作機會</option>
+                                    <option value="行銷與雙語專案">行銷與雙語專案</option>
+                                    <option value="資安與 AI 學習交流">資安與 AI 學習交流</option>
+                                    <option value="其他交流">其他交流</option>
+                                </select>
+                            </div>
+                            <div class="form-group" style="margin-bottom: 20px;">
+                                <label for="contactMessage" class="form-label">訊息內容 *</label>
+                                <textarea id="contactMessage" class="form-control" placeholder="想聊聊的內容或合作需求..." required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary" style="width: 100%;">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="22" y1="2" x2="11" y2="13"></line>
+                                    <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                                </svg>
+                                送出訊息
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- 社群網站連結圖示 (順序：日常進修分享、攝影作品紀錄、Email、GitHub、LinkedIn) -->
+                    <div class="social-links-grid" aria-label="社群網站連結">
+                        <a href="https://www.instagram.com/sssabrina.share?bqrl=ZGlhZ2hiYngycXVl&amp;utm_source=qr" target="_blank" rel="noopener noreferrer" class="social-card" aria-label="前往 Instagram 日常與進修分享">
+                            <span class="social-card-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                                </svg>
+                            </span>
+                            <span class="social-card-info">
+                                <span class="social-card-name">Instagram</span>
+                                <span class="social-card-handle">日常進修分享</span>
+                            </span>
+                        </a>
+
+                        <a href="https://www.instagram.com/sssabrina.life?cnvx=NGp6ZHBqbmZmMWF0&amp;utm_source=qr" target="_blank" rel="noopener noreferrer" class="social-card" aria-label="前往 Instagram 攝影作品紀錄">
+                            <span class="social-card-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                                    <circle cx="12" cy="13" r="4"></circle>
+                                </svg>
+                            </span>
+                            <span class="social-card-info">
+                                <span class="social-card-name">Instagram</span>
+                                <span class="social-card-handle">攝影作品紀錄</span>
+                            </span>
+                        </a>
+
+                        <a href="mailto:hello@example.com" class="social-card" aria-label="發送電子郵件聯繫">
+                            <span class="social-card-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                    <polyline points="22,6 12,13 2,6"></polyline>
+                                </svg>
+                            </span>
+                            <span class="social-card-info">
+                                <span class="social-card-name">Email</span>
+                                <span class="social-card-handle">hello@example.com</span>
+                            </span>
+                        </a>
+
+                        <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="social-card" aria-label="前往 GitHub">
+                            <span class="social-card-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                                </svg>
+                            </span>
+                            <span class="social-card-info">
+                                <span class="social-card-name">GitHub</span>
+                                <span class="social-card-handle">學習筆記與實作</span>
+                            </span>
+                        </a>
+
+                        <a href="https://www.linkedin.com/in/sabrinachung-991696143" target="_blank" rel="noopener noreferrer" class="social-card" aria-label="前往 LinkedIn 個人檔案">
+                            <span class="social-card-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                                    <rect x="2" y="9" width="4" height="12"></rect>
+                                    <circle cx="4" cy="4" r="2"></circle>
+                                </svg>
+                            </span>
+                            <span class="social-card-info">
+                                <span class="social-card-name">LinkedIn</span>
+                                <span class="social-card-handle">職涯經歷交流</span>
+                            </span>
+                        </a>
+                    </div>
+
+                    <div class="contact-actions">
+                        <button type="button" class="btn btn-primary" id="copyLinkBtn">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                            </svg>
+                            複製此頁面連結分享
+                        </button>
+                        <a href="#top" class="btn btn-secondary">
+                            回到頂部
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 頁尾 -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-socials" aria-label="頁尾社群連結">
+                <a href="https://www.instagram.com/sssabrina.share?bqrl=ZGlhZ2hiYngycXVl&amp;utm_source=qr" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="Instagram 日常進修分享" title="Instagram 日常進修分享">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                    </svg>
+                </a>
+                <a href="https://www.instagram.com/sssabrina.life?cnvx=NGp6ZHBqbmZmMWF0&amp;utm_source=qr" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="Instagram 攝影作品紀錄" title="Instagram 攝影作品紀錄">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                        <circle cx="12" cy="13" r="4"></circle>
+                    </svg>
+                </a>
+                <a href="mailto:hello@example.com" class="footer-social-link" aria-label="Email" title="Email">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                        <polyline points="22,6 12,13 2,6"></polyline>
+                    </svg>
+                </a>
+                <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="GitHub" title="GitHub">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                    </svg>
+                </a>
+                <a href="https://www.linkedin.com/in/sabrinachung-991696143" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="LinkedIn" title="LinkedIn">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                        <rect x="2" y="9" width="4" height="12"></rect>
+                        <circle cx="4" cy="4" r="2"></circle>
+                    </svg>
+                </a>
+            </div>
+            <p>© 2026 個人簡介與跨界學習歷程．歡迎技術、資安、AI 與行銷夥伴交流</p>
+        </div>
+    </footer>
+
+    <!-- 提示訊息 Toast -->
+    <div class="toast" id="toast" role="status" aria-live="polite">已複製頁面連結！</div>
+
+    <!-- 作品集詳細論述彈窗 Modal -->
+    <div class="modal-overlay" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+        <div class="modal-dialog">
+            <button type="button" class="modal-close" id="modalClose" aria-label="關閉視窗">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+            <div class="modal-category" id="modalCategory">分類</div>
+            <h3 class="modal-title" id="modalTitle">專案標題</h3>
+            <div class="modal-section">
+                <h4 class="modal-section-title">專案背景與挑戰</h4>
+                <p class="modal-text" id="modalBackground"></p>
+            </div>
+            <div class="modal-section">
+                <h4 class="modal-section-title">執行方法與個人貢獻</h4>
+                <p class="modal-text" id="modalAction"></p>
+            </div>
+            <div class="modal-section">
+                <h4 class="modal-section-title">成果與跨界價值</h4>
+                <p class="modal-text" id="modalResult"></p>
+            </div>
+            <div class="modal-tags" id="modalTags"></div>
+        </div>
+    </div>
+
+    <!-- 原生 JavaScript 互動邏輯 -->
+    <script>
+        (function () {
+            "use strict";
+
+            // 1. 行動版選單開關
+            const menuToggle = document.getElementById("menuToggle");
+            const navMenu = document.getElementById("navMenu");
+            const navLinks = document.querySelectorAll(".nav-link");
+
+            function toggleMenu(forceClose) {
+                const isOpen = forceClose === true
+                    ? false
+                    : !navMenu.classList.contains("is-open");
+
+                navMenu.classList.toggle("is-open", isOpen);
+                menuToggle.setAttribute("aria-expanded", String(isOpen));
+            }
+
+            if (menuToggle && navMenu) {
+                menuToggle.addEventListener("click", function () {
+                    toggleMenu();
+                });
+
+                navLinks.forEach(function (link) {
+                    link.addEventListener("click", function () {
+                        toggleMenu(true);
+                    });
+                });
+            }
+
+            // 2. 深色/淺色模式切換
+            const themeToggle = document.getElementById("themeToggle");
+            const themeIcon = document.getElementById("themeIcon");
+            const root = document.documentElement;
+
+            function updateThemeIcon(theme) {
+                if (theme === "dark") {
+                    themeIcon.innerHTML =
+                        '<circle cx="12" cy="12" r="5"></circle>' +
+                        '<line x1="12" y1="1" x2="12" y2="3"></line>' +
+                        '<line x1="12" y1="21" x2="12" y2="23"></line>' +
+                        '<line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>' +
+                        '<line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>' +
+                        '<line x1="1" y1="12" x2="3" y2="12"></line>' +
+                        '<line x1="21" y1="12" x2="23" y2="12"></line>' +
+                        '<line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>' +
+                        '<line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>';
+                } else {
+                    themeIcon.innerHTML =
+                        '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
+                }
+            }
+
+            function applyTheme(theme) {
+                root.setAttribute("data-theme", theme);
+                updateThemeIcon(theme);
+                try {
+                    localStorage.setItem("site-theme", theme);
+                } catch (e) {}
+            }
+
+            let savedTheme = "light";
+            try {
+                const stored = localStorage.getItem("site-theme");
+                if (stored === "dark" || stored === "light") {
+                    savedTheme = stored;
+                } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+                    savedTheme = "dark";
+                }
+            } catch (e) {}
+            applyTheme(savedTheme);
+
+            if (themeToggle) {
+                themeToggle.addEventListener("click", function () {
+                    const current = root.getAttribute("data-theme");
+                    const next = current === "dark" ? "light" : "dark";
+                    applyTheme(next);
+                    showToast(next === "dark" ? "已切換為深色模式" : "已切換為淺色模式");
+                });
+            }
+
+            // 2.5 背景音樂播放/暫停控制
+            const bgMusic = document.getElementById("bgMusic");
+            const musicToggle = document.getElementById("musicToggle");
+            const musicIcon = document.getElementById("musicIcon");
+            let isMusicPlaying = false;
+
+            if (bgMusic) {
+                bgMusic.volume = 0.45;
+            }
+
+            function updateMusicIcon(playing) {
+                if (!musicIcon || !musicToggle) return;
+                musicToggle.classList.toggle("is-playing", playing);
+                musicToggle.setAttribute("aria-pressed", String(playing));
+                musicToggle.setAttribute("aria-label", playing ? "暫停背景音樂" : "開啟背景音樂");
+                if (playing) {
+                    musicIcon.innerHTML =
+                        '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>' +
+                        '<path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>' +
+                        '<path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>';
+                } else {
+                    musicIcon.innerHTML =
+                        '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>' +
+                        '<line x1="23" y1="9" x2="17" y2="15"></line>' +
+                        '<line x1="17" y1="9" x2="23" y2="15"></line>';
+                }
+            }
+
+            if (musicToggle && bgMusic) {
+                musicToggle.addEventListener("click", function () {
+                    if (isMusicPlaying) {
+                        bgMusic.pause();
+                        isMusicPlaying = false;
+                        updateMusicIcon(false);
+                        showToast("已暫停背景音樂");
+                    } else {
+                        bgMusic.play().then(function () {
+                            isMusicPlaying = true;
+                            updateMusicIcon(true);
+                            showToast("已開啟背景音樂");
+                        }).catch(function () {
+                            showToast("無法自動播放音樂，請再點擊一次");
+                        });
+                    }
+                });
+            }
+
+            // 3. 捲動進場動畫
+            const revealElements = document.querySelectorAll(".reveal");
+            if ("IntersectionObserver" in window) {
+                const observer = new IntersectionObserver(
+                    function (entries, obs) {
+                        entries.forEach(function (entry) {
+                            if (entry.isIntersecting) {
+                                entry.target.classList.add("is-visible");
+                                obs.unobserve(entry.target);
+                            }
+                        });
+                    },
+                    { threshold: 0.12 }
+                );
+                revealElements.forEach(function (el) {
+                    observer.observe(el);
+                });
+            } else {
+                revealElements.forEach(function (el) {
+                    el.classList.add("is-visible");
+                });
+            }
+
+            // 4. Toast 提示與複製連結
+            const copyLinkBtn = document.getElementById("copyLinkBtn");
+            const toast = document.getElementById("toast");
+            let toastTimer = null;
+
+            function showToast(message) {
+                if (!toast) return;
+                toast.textContent = message;
+                toast.classList.add("is-visible");
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(function () {
+                    toast.classList.remove("is-visible");
+                }, 2600);
+            }
+
+            if (copyLinkBtn) {
+                copyLinkBtn.addEventListener("click", function () {
+                    const url = window.location.href;
+                    try {
+                        const tempInput = document.createElement("input");
+                        tempInput.value = url;
+                        tempInput.setAttribute("readonly", "");
+                        tempInput.style.position = "absolute";
+                        tempInput.style.left = "-9999px";
+                        document.body.appendChild(tempInput);
+                        tempInput.select();
+                        document.execCommand("copy");
+                        document.body.removeChild(tempInput);
+                        showToast("已複製頁面連結，歡迎分享交流！");
+                    } catch (err) {
+                        showToast("複製失敗，請手動複製網址列連結");
+                    }
+                });
+            }
+
+            // 4.5 聯絡表單驗證與模擬送出
+            const contactForm = document.getElementById("contactForm");
+            if (contactForm) {
+                contactForm.addEventListener("submit", function (e) {
+                    e.preventDefault();
+                    const name = document.getElementById("contactName").value.trim();
+                    const email = document.getElementById("contactEmail").value.trim();
+                    const message = document.getElementById("contactMessage").value.trim();
+
+                    if (!name || !email || !message) {
+                        showToast("請填寫稱呼、聯絡信箱與訊息內容");
+                        return;
+                    }
+                    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                    if (!emailRegex.test(email)) {
+                        showToast("請輸入有效的電子郵件地址");
+                        return;
+                    }
+                    showToast("感謝您的留言，我會盡快與您聯繫！");
+                    contactForm.reset();
+                });
+            }
+
+            // 5. 作品集分類篩選
+            const filterBtns = document.querySelectorAll(".filter-btn");
+            const portfolioCards = document.querySelectorAll(".portfolio-card");
+
+            filterBtns.forEach(function (btn) {
+                btn.addEventListener("click", function () {
+                    const filterValue = btn.getAttribute("data-filter");
+
+                    filterBtns.forEach(function (b) {
+                        b.classList.remove("is-active");
+                        b.setAttribute("aria-selected", "false");
+                    });
+                    btn.classList.add("is-active");
+                    btn.setAttribute("aria-selected", "true");
+
+                    portfolioCards.forEach(function (card) {
+                        const category = card.getAttribute("data-category");
+                        if (filterValue === "all" || category === filterValue) {
+                            card.classList.remove("is-hidden");
+                        } else {
+                            card.classList.add("is-hidden");
+                        }
+                    });
+                });
+            });
+
+            // 6. 作品集詳細論述彈窗
+            const projectDetails = {
+                "anniversary": {
+                    category: "整合行銷",
+                    title: "國際品牌飯店週年慶檔期",
+                    background: "年度週年慶為飯店最重要的營收與品牌曝光檔期之一，涉及餐飲、客房、設計、公關與外部廠商等多方單位，需要高度精準的時程與溝通對齊。",
+                    action: "擔任專案推進角色，將龐雜的行銷需求拆解為明確的甘特圖與檢核清單，定期召開跨部門進度會議，並協調外部廠商素材交付與現場動線規劃。",
+                    result: "確保線上數位宣傳與線下活動節奏一致、順利落地，並沉澱出可重複複用的檔期專案管理流程，展現「把複雜需求梳理成可執行專案」的核心能力。",
+                    tags: ["專案管理", "跨部門協調", "整合行銷", "落地執行"]
+                },
+                "collaboration": {
+                    category: "整合行銷",
+                    title: "跨界聯名與大型旅展協作",
+                    background: "在跨品牌聯名與大型旅展中，除了品牌自身規範外，更需兼顧合作夥伴的視覺調性與商業目標，溝通成本與細節把關要求極高。",
+                    action: "負責窗口對接、合約與宣傳素材雙向審核，並提前盤點展場物資、人員配置與常見 Q&A，確保第一線團隊能迅速回應旅客需求。",
+                    result: "有效維持國際品牌在多渠道曝光下的一致性，提升外部合作夥伴的信任度與專案執行流暢度。",
+                    tags: ["跨界聯名", "旅展執行", "品牌一致性", "外部廠商協調"]
+                },
+                "bilingual-web": {
+                    category: "雙語數位平台",
+                    title: "官方英文網站與數位內容維護",
+                    background: "國際品牌飯店的官網與數位平台是海外旅客的第一接觸點，英文資訊的準確性、語氣一致性與架構完整度直接影響品牌專業形象。",
+                    action: "建立英文內容更新與校對檢查機制，針對房型介紹、餐飲優惠與活動頁面進行中英對照維護，並留意多平台間的資訊同步。",
+                    result: "大幅降低資訊落差與錯漏風險，累積紮實的中英雙語數位溝通與品牌文案敏銳度。",
+                    tags: ["英文文案", "架構一致性", "國際品牌溝通", "細節把關"]
+                },
+                "ai-workflow": {
+                    category: "AI 應用與進修",
+                    title: "AI 生產力工具工作流實踐",
+                    background: "日常行銷企劃與跨部門協作中有大量重複性的資訊整理、雙語潤飾與會議紀錄任務，希望透過 AI 工具釋放更多時間專注於策略思考。",
+                    action: "有系統地測試並建立提示詞（Prompt）模板，將 AI 應用於企劃初稿發想、英文文案校對與專案待辦事項拆解，形成可重複執行的標準作業流程。",
+                    result: "顯著縮短前置作業與文書整理時間，同時培養「先定義問題與結構，再導入工具」的 AI 應用思維。",
+                    tags: ["AI 工具應用", "流程優化", "提示工程", "生產力提升"]
+                },
+                "security-notes": {
+                    category: "AI 應用與進修",
+                    title: "網路基礎與資安概念學習筆記",
+                    background: "為實現成為「技術與商業端跨界橋樑」的目標，我不希望只停留在表面名詞，而是選擇從底層邏輯開始穩紮穩打地學習。",
+                    action: "系統化整理網路基礎架構、常見通訊協定與資訊安全核心觀念，透過白話轉譯與實務情境對照，記錄自己的學習筆記。",
+                    result: "逐步建立能聽懂工程與資安團隊語言的基礎能力，未來在對接技術專案管理或 AI 應用企劃時能更精準溝通。",
+                    tags: ["網路基礎", "資安概念", "跨界溝通", "系統化學習"]
+                }
+            };
+
+            const projectModal = document.getElementById("projectModal");
+            const modalClose = document.getElementById("modalClose");
+            const modalCategory = document.getElementById("modalCategory");
+            const modalTitle = document.getElementById("modalTitle");
+            const modalBackground = document.getElementById("modalBackground");
+            const modalAction = document.getElementById("modalAction");
+            const modalResult = document.getElementById("modalResult");
+            const modalTags = document.getElementById("modalTags");
+
+            function openProjectModal(projectId) {
+                const data = projectDetails[projectId];
+                if (!data || !projectModal) return;
+
+                modalCategory.textContent = data.category;
+                modalTitle.textContent = data.title;
+                modalBackground.textContent = data.background;
+                modalAction.textContent = data.action;
+                modalResult.textContent = data.result;
+                modalTags.innerHTML = data.tags
+                    .map(function (t) {
+                        return '<span class="tag">' + t + '</span>';
+                    })
+                    .join("");
+
+                projectModal.classList.add("is-open");
+                projectModal.setAttribute("aria-hidden", "false");
+                document.body.style.overflow = "hidden";
+            }
+
+            function closeProjectModal() {
+                if (!projectModal) return;
+                projectModal.classList.remove("is-open");
+                projectModal.setAttribute("aria-hidden", "true");
+                document.body.style.overflow = "";
+            }
+
+            portfolioCards.forEach(function (card) {
+                const projectId = card.getAttribute("data-id");
+                card.addEventListener("click", function () {
+                    openProjectModal(projectId);
+                });
+                card.addEventListener("keydown", function (e) {
+                    if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        openProjectModal(projectId);
+                    }
+                });
+            });
+
+            if (modalClose) {
+                modalClose.addEventListener("click", closeProjectModal);
+            }
+
+            if (projectModal) {
+                projectModal.addEventListener("click", function (e) {
+                    if (e.target === projectModal) {
+                        closeProjectModal();
+                    }
+                });
+            }
+
+            document.addEventListener("keydown", function (e) {
+                if (e.key === "Escape" && projectModal && projectModal.classList.contains("is-open")) {
+                    closeProjectModal();
+                }
+            });
+        })();
+    </script>
+</body>
+</html>
